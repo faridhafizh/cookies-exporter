@@ -6,14 +6,15 @@
   "scripts": {
     "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
     "dev:vite": "vite",
-    "dev:electron": "wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron -r ts-node/register electron/main.ts",
-    "build": "vite build",
+    "dev:electron": "wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 TS_NODE_PROJECT=tsconfig.electron.json electron --no-sandbox -r tsx electron/main.ts",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "vite build && npm run build:electron",
     "preview": "vite preview"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "@tailwindcss/postcss": "^4.2.3",
     "@tailwindcss/vite": "^4.2.3",
@@ -33,6 +34,7 @@
     "concurrently": "^9.2.1",
     "cross-env": "^10.1.0",
     "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
     "typescript": "^6.0.3",
     "wait-on": "^9.0.5"
   }

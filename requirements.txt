@@ -1,0 +1,4 @@
+click
+cryptography
+pycryptodome
+pypiwin32; sys_platform == 'win32'
