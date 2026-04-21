@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Define your custom theme variables */
+@theme {
+  --color-background: #ffffff;        /* Replace with your actual color */
+  --color-foreground: #0f172a;        /* Replace with your actual color */
+  --color-primary: #3b82f6;           /* Replace with your actual blue */
+  --color-primary-hover: #2563eb;     /* Darker shade */
+  --color-surface: #f8fafc;           /* Light gray for cards */
+}
+
+/* Custom utilities for btn-primary and card */
+@utility btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+/* For the shadow-premium classes – you'll need to define those in @theme or use custom CSS */
+@utility shadow-premium {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+@utility shadow-premium-hover {
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+@utility card {
+  background-color: var(--color-surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+/* Base styles for body – no @apply needed, use plain CSS */
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
