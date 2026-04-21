@@ -4,12 +4,16 @@ import sqlite3
 import shutil
 import tempfile
 import base64
+import sys
 from typing import List, Optional, Tuple
 from core.models import Cookie
 
 # Windows specific imports
 try:
-    import win32crypt
+    if sys.platform == "win32":
+        import win32crypt
+    else:
+        win32crypt = None
 except ImportError:
     win32crypt = None
 
@@ -42,8 +46,12 @@ class ChromiumDecryptor:
         
         try:
             # Decrypt the key using DPAPI
-            decrypted_key = win32crypt.CryptUnprotectData(encrypted_key, None, None, None, 0)[1]
-            return decrypted_key
+            if win32crypt is not None:
+                decrypted_key = win32crypt.CryptUnprotectData(encrypted_key, None, None, None, 0)[1]
+                return decrypted_key
+            else:
+                print(f"Decryption of master key is currently only supported on Windows.")
+                return None
         except Exception as e:
             print(f"Failed to decrypt master key for {self.browser_name}: {e}")
             return None
@@ -63,7 +71,10 @@ class ChromiumDecryptor:
                 return decrypted.decode('utf-8')
             else:
                 # Legacy DPAPI (unlikely for newer versions but good for fallback)
-                return win32crypt.CryptUnprotectData(encrypted_value, None, None, None, 0)[1].decode('utf-8')
+                if win32crypt is not None:
+                    return win32crypt.CryptUnprotectData(encrypted_value, None, None, None, 0)[1].decode('utf-8')
+                else:
+                    return None
         except Exception as e:
             # This is where App-Bound encryption might cause failure
             # Standard plan is to skip with warning

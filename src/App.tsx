@@ -4,8 +4,8 @@ import {
   Search, 
   Download, 
   RefreshCw, 
-  Browser as BrowserIcon, 
-  Chrome, 
+  Monitor as BrowserIcon,
+  LayoutGrid,
   ShieldAlert,
   CheckCircle2,
   Filter,
@@ -158,7 +158,7 @@ const App = () => {
                 >
                   <div className="flex items-center gap-3">
                     <div className="bg-white p-2 rounded-lg shadow-sm border border-slate-100">
-                      <Chrome className="w-5 h-5 text-slate-600" />
+                      <LayoutGrid className="w-5 h-5 text-slate-600" />
                     </div>
                     <div>
                       <p className="font-semibold text-sm">{b.name}</p>
