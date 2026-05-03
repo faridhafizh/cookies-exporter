@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   ShieldCheck, 
   Search, 
@@ -89,10 +89,18 @@ const App = () => {
     }
   };
 
-  const filteredCookies = cookies.filter(c => 
-    c.domain.toLowerCase().includes(filter.toLowerCase()) || 
-    c.name.toLowerCase().includes(filter.toLowerCase())
-  );
+  // ⚡ Bolt Optimization: Memoize the filtered cookies and lift toLowerCase() out of the loop
+  // What: Uses useMemo to prevent recalculating filtered cookies on unrelated renders, and computes filter.toLowerCase() once.
+  // Why: Avoids unnecessary O(n) array filter operations and repeated string allocations.
+  // Impact: Reduces CPU cycles during typing and prevents re-filtering when unrelated state changes.
+  const filteredCookies = useMemo(() => {
+    if (!filter) return cookies;
+    const lowerFilter = filter.toLowerCase();
+    return cookies.filter(c =>
+      c.domain.toLowerCase().includes(lowerFilter) ||
+      c.name.toLowerCase().includes(lowerFilter)
+    );
+  }, [cookies, filter]);
 
   return (
     <div className="min-h-screen bg-background p-8">
